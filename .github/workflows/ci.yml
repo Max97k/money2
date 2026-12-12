@@ -39,6 +39,9 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      - name: Check SPDX, Licenses, and Generate SBOM
+        run: ./gradlew :app:spotlessCheck :app:licenseeAndroidRelease :app:cyclonedxDirectBom
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug
 

@@ -1,3 +1,5 @@
+// Copyright 2026 Max97k
+// SPDX-License-Identifier: MIT
 package com.example.money2.data.local.entity
 
 import androidx.room.Embedded

@@ -6,6 +6,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.spotless)
+    alias(libs.plugins.licensee)
+    alias(libs.plugins.cyclonedx.bom)
 }
 
 android {
@@ -125,4 +128,40 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+spotless {
+    kotlin {
+        target("src/**/*.kt")
+        licenseHeaderFile(rootProject.file("spotless/copyright.kt"))
+    }
+}
+
+licensee {
+    allow("Apache-2.0")
+    bundleAndroidAsset = true
+}
+
+tasks.named<org.cyclonedx.gradle.CyclonedxDirectTask>("cyclonedxDirectBom") {
+    includeConfigs = listOf("releaseRuntimeClasspath")
+    projectType = org.cyclonedx.model.Component.Type.APPLICATION
+    componentGroup = "com.max97k"
+    componentName = "money2"
+    componentVersion = android.defaultConfig.versionName
+    componentDescription = "money2 — Privacy-first investment portfolio manager for Android"
+    organizationalEntity = org.cyclonedx.model.OrganizationalEntity().apply {
+        name = "Max97k"
+        urls = listOf("https://github.com/Max97k/money2")
+    }
+    licenseChoice = org.cyclonedx.model.LicenseChoice().apply {
+        addLicense(
+            org.cyclonedx.model.License().apply {
+                id = "MIT"
+                url = "https://opensource.org/licenses/MIT"
+            }
+        )
+    }
+    includeLicenseText = false
+    jsonOutput = layout.buildDirectory.file("reports/sbom.json")
+    xmlOutput.unsetConvention()
 }

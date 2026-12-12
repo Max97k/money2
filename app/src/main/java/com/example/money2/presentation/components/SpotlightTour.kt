@@ -1,3 +1,5 @@
+// Copyright 2026 Max97k
+// SPDX-License-Identifier: MIT
 package com.example.money2.presentation.components
 
 import androidx.compose.foundation.Canvas
